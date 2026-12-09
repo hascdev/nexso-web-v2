@@ -55,7 +55,7 @@ export function Services() {
           return (
             <RevealItem key={service.title} className={service.span}>
               <article
-                className={`flex h-full flex-col rounded-[var(--radius-base)] border border-line p-7 transition-colors duration-300 hover:border-line-strong ${
+                className={`flex h-full flex-col rounded-[var(--radius-base)] border border-line p-7 transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out-strong)] hover:border-line-strong hover:shadow-[0_16px_40px_-28px_rgba(0,45,120,0.45)] ${
                   service.feature
                     ? "bg-[radial-gradient(120%_120%_at_85%_0%,var(--color-primary-soft),var(--color-surface)_55%)]"
                     : "bg-surface"

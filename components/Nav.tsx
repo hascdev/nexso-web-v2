@@ -17,6 +17,7 @@ const LINKS = [
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -32,6 +33,25 @@ export function Nav() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  useEffect(() => {
+    const sections = LINKS.map((link) =>
+      document.getElementById(link.href.slice(1)),
+    ).filter((section): section is HTMLElement => section !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) setActive(hit.target.id);
+      },
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.15, 0.4] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -52,7 +72,10 @@ export function Nav() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm text-muted transition-colors duration-200 hover:text-ink"
+                  aria-current={active === link.href.slice(1) ? "location" : undefined}
+                  className={`text-sm transition-colors duration-200 hover:text-ink ${
+                    active === link.href.slice(1) ? "text-ink" : "text-muted"
+                  }`}
                 >
                   {link.label}
                 </a>
@@ -73,7 +96,7 @@ export function Nav() {
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Abrir menú"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-elevated lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-elevated lg:hidden"
             >
               <List size={22} weight="regular" />
             </button>
@@ -96,7 +119,7 @@ export function Nav() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar menú"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-elevated"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-elevated"
               >
                 <X size={22} weight="regular" />
               </button>
@@ -106,6 +129,7 @@ export function Nav() {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    aria-current={active === link.href.slice(1) ? "location" : undefined}
                     onClick={() => setOpen(false)}
                     className="block rounded-xl px-4 py-3 text-2xl font-light tracking-tight text-ink transition-colors hover:bg-elevated"
                   >

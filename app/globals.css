@@ -11,7 +11,7 @@
   --color-elevated: oklch(0.985 0.006 255);
   --color-ink: oklch(0.22 0.03 262);
   --color-muted: oklch(0.46 0.025 262);
-  --color-faint: oklch(0.6 0.02 262);
+  --color-faint: oklch(0.48 0.022 262);
   --color-line: oklch(0.91 0.012 258);
   --color-line-strong: oklch(0.85 0.018 258);
 
@@ -36,6 +36,20 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+section[id]:not(#top) {
+  scroll-margin-top: 5rem;
+}
+
+a[href],
+button:not(:disabled),
+[role="tab"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 body {

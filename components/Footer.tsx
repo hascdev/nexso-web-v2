@@ -29,7 +29,7 @@ export function Footer() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm text-muted transition-colors duration-200 hover:text-ink"
+                className="py-1 text-sm text-muted transition-colors duration-200 hover:text-ink"
               >
                 {item.label}
               </a>

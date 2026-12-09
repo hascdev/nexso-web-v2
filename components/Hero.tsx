@@ -38,8 +38,12 @@ export function Hero() {
           <Reveal playOnMount delay={0.05}>
             <h1 className="text-balance text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-[2.75rem] lg:text-5xl">
               Alineamos tu tecnología con los{" "}
-              <span className="font-serif text-[1.05em] text-primary">
-                objetivos
+              <span className="relative inline text-primary">
+                <span
+                  aria-hidden
+                  className="absolute -inset-x-[0.08em] bottom-[0.06em] h-[0.38em] rounded-[4px] bg-primary-soft"
+                />
+                <span className="relative">objetivos</span>
               </span>{" "}
               de tu negocio
             </h1>

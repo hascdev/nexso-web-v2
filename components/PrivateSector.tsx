@@ -2,7 +2,6 @@ import {
   ChartLineUp,
   Storefront,
   RocketLaunch,
-  ArrowUpRight,
 } from "@phosphor-icons/react/dist/ssr";
 import { SectionHeader } from "./SectionHeader";
 import { RevealStagger, RevealItem } from "./Reveal";
@@ -42,7 +41,7 @@ export function PrivateSector() {
           return (
             <RevealItem key={sector.name}>
               <article
-                className={`group flex flex-col gap-4 bg-surface px-6 py-8 transition-colors duration-300 hover:bg-elevated sm:flex-row sm:items-center sm:gap-8 sm:px-8 ${
+                className={`flex flex-col gap-4 bg-surface px-6 py-8 sm:flex-row sm:items-center sm:gap-8 sm:px-8 ${
                   i !== 0 ? "border-t border-line" : ""
                 }`}
               >
@@ -55,11 +54,6 @@ export function PrivateSector() {
                 <p className="max-w-md text-[15px] leading-relaxed text-muted">
                   {sector.body}
                 </p>
-                <ArrowUpRight
-                  size={22}
-                  weight="bold"
-                  className="hidden shrink-0 text-faint transition-[color,transform] duration-300 ease-[var(--ease-out-strong)] group-hover:-translate-y-0.5 group-hover:text-primary sm:ml-auto sm:block"
-                />
               </article>
             </RevealItem>
           );
